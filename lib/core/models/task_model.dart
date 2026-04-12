@@ -8,12 +8,16 @@ class Task {
   final String description;
   final String? topicId;
   final User? assignee;
-  final TaskStatus status;
+  TaskStatus status;
   final TaskPriority priority;
   final DateTime deadline;
   final DateTime createdAt;
   final User createdBy;
   final List<String> attachments;
+  final String? discipline;
+  final String? sprintName;
+  final int? progress;
+  final bool hasVisibility;
 
   Task({
     required this.id,
@@ -28,6 +32,10 @@ class Task {
     required this.createdAt,
     required this.createdBy,
     this.attachments = const [],
+    this.discipline,
+    this.sprintName,
+    this.progress,
+    this.hasVisibility = false,
   });
 
   factory Task.fromJson(Map<String, dynamic> json) {
@@ -46,6 +54,8 @@ class Task {
       createdAt: DateTime.parse(json['createdAt'] as String),
       createdBy: User.fromJson(json['createdBy'] as Map<String, dynamic>),
       attachments: List<String>.from(json['attachments'] as List<dynamic>? ?? []),
+      discipline: json['discipline'] as String?,
+      hasVisibility: json['hasVisibility'] as bool? ?? false,
     );
   }
 
@@ -62,6 +72,8 @@ class Task {
     'createdAt': createdAt.toIso8601String(),
     'createdBy': createdBy.toJson(),
     'attachments': attachments,
+    'discipline': discipline,
+    'hasVisibility': hasVisibility,
   };
 }
 

@@ -13,6 +13,10 @@ class Project {
   final ProjectStatus status;
   final int progress; // 0-100
   final DateTime createdAt;
+  final bool needsManager;
+  final String? version;
+  final String? storageInfo;
+  final DateTime? lastModified;
 
   Project({
     required this.id,
@@ -26,6 +30,10 @@ class Project {
     required this.status,
     required this.progress,
     required this.createdAt,
+    this.needsManager = false,
+    this.version,
+    this.storageInfo,
+    this.lastModified,
   });
 
   factory Project.fromJson(Map<String, dynamic> json) {
@@ -43,6 +51,7 @@ class Project {
       status: ProjectStatus.values.byName(json['status'] as String? ?? 'inProgress'),
       progress: json['progress'] as int? ?? 0,
       createdAt: DateTime.parse(json['createdAt'] as String),
+      needsManager: json['needsManager'] as bool? ?? false,
     );
   }
 
@@ -58,6 +67,7 @@ class Project {
     'status': status.name,
     'progress': progress,
     'createdAt': createdAt.toIso8601String(),
+    'needsManager': needsManager,
   };
 }
 

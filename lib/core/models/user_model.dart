@@ -6,6 +6,8 @@ class User {
   final String? photoUrl;
   final UserRole role;
   final DateTime createdAt;
+  final String? initials;
+  final String? jobTitle;
 
   User({
     required this.id,
@@ -14,7 +16,20 @@ class User {
     this.photoUrl,
     required this.role,
     required this.createdAt,
+    this.initials,
+    this.jobTitle,
   });
+
+  String get displayInitials {
+    if (initials != null) return initials!;
+    final parts = name.trim().split(' ');
+    if (parts.length >= 2) {
+      return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+    }
+    return name.isNotEmpty ? name[0].toUpperCase() : '?';
+  }
+
+  String get firstName => name.split(' ').first;
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
@@ -24,6 +39,8 @@ class User {
       photoUrl: json['photoUrl'] as String?,
       role: UserRole.values.byName(json['role'] as String? ?? 'student'),
       createdAt: DateTime.parse(json['createdAt'] as String),
+      initials: json['initials'] as String?,
+      jobTitle: json['jobTitle'] as String?,
     );
   }
 
@@ -34,6 +51,8 @@ class User {
     'photoUrl': photoUrl,
     'role': role.name,
     'createdAt': createdAt.toIso8601String(),
+    'initials': initials,
+    'jobTitle': jobTitle,
   };
 }
 

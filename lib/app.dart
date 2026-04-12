@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
+import 'core/mock/mock_data.dart';
+import 'core/models/user_model.dart';
 import 'features/auth/screens/login_screen.dart';
-import 'features/home/screens/home_screen.dart';
+import 'features/home/screens/manager_home_screen.dart';
+import 'features/home/screens/student_home_screen.dart';
 
-/// Ponto de entrada da aplicação Agiu Ágil
 class AgiuAgilApp extends StatefulWidget {
   const AgiuAgilApp({super.key});
 
@@ -14,39 +16,32 @@ class AgiuAgilApp extends StatefulWidget {
 class _AgiuAgilAppState extends State<AgiuAgilApp> {
   bool _isLoggedIn = false;
 
+  void _onLogin(User user) {
+    MockSession.currentUser = user;
+    setState(() => _isLoggedIn = true);
+  }
+
+  void _onLogout() {
+    setState(() => _isLoggedIn = false);
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Agiu Ágil',
       debugShowCheckedModeBanner: false,
-
-      // ── Temas ──────────────────────────────────
-      theme:      AppTheme.light,
-      darkTheme:  AppTheme.dark,
-      themeMode:  ThemeMode.dark, // padrão escuro, conforme design
-
-      // ── Rota inicial ───────────────────────────
-      home: _isLoggedIn
-        ? const HomeScreen()
-        : LoginScreen(
-            onLoginSuccess: () {
-              setState(() => _isLoggedIn = true);
-            },
-          ),
-
-      // ── Rotas nomeadas ─────────────────────────
-      routes: {
-        '/login': (_) => LoginScreen(
-          onLoginSuccess: () {
-            setState(() => _isLoggedIn = true);
-            Navigator.of(context).pushReplacementNamed('/home');
-          },
-        ),
-        '/home': (_) => const HomeScreen(),
-        // '/projects': (_) => const ProjectsScreen(),
-        // '/profile': (_) => const ProfileScreen(),
-        // '/chat': (_) => const ChatScreen(),
-      },
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.dark,
+      home: _isLoggedIn ? _buildHome() : LoginScreen(onLogin: _onLogin),
     );
+  }
+
+  Widget _buildHome() {
+    final user = MockSession.currentUser;
+    if (user.role == UserRole.student) {
+      return StudentHomeScreen(onLogout: _onLogout);
+    }
+    return ManagerHomeScreen(onLogout: _onLogout);
   }
 }
