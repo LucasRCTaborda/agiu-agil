@@ -1,0 +1,61 @@
+name: agiu_agil
+description: Agiu Ágil - Framework de Gestão Ágil para Trabalhos Acadêmicos
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI e Ícones
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.1.0
+
+  # Navegação
+  go_router: ^13.2.0
+
+  # Estado
+  flutter_bloc: ^8.1.5
+  equatable: ^2.0.5
+
+  # Injeção de Dependências
+  get_it: ^7.6.7
+
+  # HTTP e API
+  dio: ^5.4.0
+  retrofit: ^4.1.0
+
+  # Autenticação (Google Sign In)
+  google_sign_in: ^6.2.1
+
+  # Armazenamento Local
+  shared_preferences: ^2.2.3
+  flutter_secure_storage: ^9.0.0
+
+  # Utilitários
+  intl: ^0.19.0
+  logger: ^2.3.0
+  dartz: ^0.10.1
+
+  # Animações
+  lottie: ^3.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  build_runner: ^2.4.9
+  retrofit_generator: ^8.1.0
+  json_serializable: ^6.7.1
+  json_annotation: ^4.9.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/fonts/
+
